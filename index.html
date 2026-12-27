@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070d">
+<title>For Himanshi — A New Year Story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root{--gold:#e9c98c;--cream:#fff7ed;--muted:#d7c8c0}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#09070d;color:var(--cream);font-family:'DM Sans',sans-serif;overflow:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+#wallpaper{position:fixed;inset:0;z-index:0;background:#100c14}
+.wall{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 2.1s ease,transform 9s linear}
+.wall.on{opacity:.54;transform:scale(1)}
+#shade{position:fixed;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,4,8,.83),rgba(9,6,12,.44) 55%,rgba(5,4,8,.7)),linear-gradient(0deg,rgba(4,3,7,.85),transparent 45%,rgba(4,3,7,.35)}
+#glow{position:fixed;inset:-20%;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 70% 25%,rgba(203,145,91,.16),transparent 42%),radial-gradient(ellipse at 15% 85%,rgba(105,64,117,.17),transparent 38%);animation:glow 12s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate3d(2%,-2%,0) scale(1.08);opacity:.65}}
+#particles{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.spark{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe5b7;box-shadow:0 0 12px 3px #d9a86b;opacity:0;animation:float var(--t) linear infinite}
+@keyframes float{0%{transform:translateY(15vh) translateX(0);opacity:0}15%{opacity:.8}85%{opacity:.5}100%{transform:translateY(-110vh) translateX(50px);opacity:0}}
+#app{position:relative;z-index:4;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(22px,5vw,70px)}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(25px,7vw,100px);text-align:center;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease,visibility 1.2s}
+.scene.active{opacity:1;visibility:visible;transform:translateY(0)}
+.inner{width:min(900px,100%);margin:auto}
+.kicker{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1,h2,.serif{font-family:'Cormorant Garamond',serif;font-weight:300}
+h1{font-size:clamp(55px,11vw,125px);line-height:.86;margin:0 0 24px;letter-spacing:-.045em}
+h2{font-size:clamp(42px,7vw,76px);line-height:.95;margin:0 0 24px}
+.gold{color:var(--gold);font-style:italic}
+.lead{font-size:clamp(14px,2vw,18px);line-height:1.9;color:#e9ddd5;max-width:620px;margin:0 auto}
+.rule{width:54px;height:1px;background:var(--gold);margin:28px auto}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#d6b98d}
+button{border:1px solid rgba(233,201,140,.65);background:rgba(15,11,17,.35);color:var(--cream);padding:14px 25px;border-radius:99px;letter-spacing:.15em;text-transform:uppercase;font-size:10px;cursor:pointer;backdrop-filter:blur(12px);transition:.3s}
+button:hover{background:var(--gold);color:#171017;transform:translateY(-2px)}
+#start{margin-top:34px}
+#photoFrame{width:min(390px,70vw);height:min(52vh,480px);margin:0 auto 24px;position:relative;overflow:hidden;border:1px solid rgba(233,201,140,.45);box-shadow:0 25px 90px #0009}
+#photoFrame img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity 1.4s}
+#photoFrame:after{content:"";position:absolute;inset:0;border:12px solid rgba(9,7,13,.12);pointer-events:none}
+#videoStage{width:min(820px,90vw);height:min(54vh,490px);margin:0 auto 22px;background:#050408;border:1px solid rgba(233,201,140,.3);box-shadow:0 25px 90px #0009;position:relative}
+#videoStage video{width:100%;height:100%;object-fit:contain}
+#videoCounter{font-size:10px;letter-spacing:.3em;color:var(--gold);margin-top:12px}
+#voiceWave{display:flex;justify-content:center;align-items:center;gap:5px;height:65px;margin:30px auto}
+#voiceWave i{display:block;width:3px;height:15px;border-radius:4px;background:var(--gold);animation:wave .8s ease-in-out infinite alternate;animation-play-state:paused}
+#voiceWave.playing i{animation-play-state:running}
+#voiceWave i:nth-child(3n){animation-delay:.2s}#voiceWave i:nth-child(2n){animation-delay:.4s}
+@keyframes wave{to{height:52px;opacity:.5}}
+#voiceStatus{font-size:10px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+#finale{background:radial-gradient(ellipse at center,rgba(107,55,40,.22),transparent 65%)}
+#fire{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 100%,#ffb35a 0%,#a93c25 18%,transparent 60%);mix-blend-mode:screen}
+#fire.burst{animation:fire .95s ease-out}
+@keyframes fire{0%{opacity:0;transform:scale(.4)}35%{opacity:.95;transform:scale(1.2)}100%{opacity:0;transform:scale(1.8)}}
+#fireworks{position:fixed;inset:0;z-index:7;pointer-events:none}
+.rocket{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe5b0;box-shadow:0 0 22px 8px #ffb55e;animation:pop 1.8s ease-out forwards}
+@keyframes pop{0%{transform:scale(.2);opacity:1}35%{transform:scale(1)}100%{transform:scale(0);opacity:0;box-shadow:0 0 55px 30px #e9a85a}}
+#nav{position:fixed;z-index:10;bottom:24px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:12;transition:width .8s}
+#soundHint{position:fixed;right:18px;top:18px;z-index:11;color:#d8c4aa;font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+#tapStart{position:fixed;inset:0;z-index:30;background:#09070df2;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;transition:opacity .8s,visibility .8s}
+#tapStart.hidden{opacity:0;visibility:hidden}
+.tapbox{max-width:420px}.tapbox p{color:#d8c9c0;line-height:1.8;font-size:14px}
+@media(max-width:600px){#app{padding:20px}.scene{padding:25px 22px 85px}#photoFrame{height:42vh}#videoStage{height:38vh}#nav{bottom:14px}button{padding:12px 18px}}
+</style>
+</head>
+<body>
+<div id="wallpaper"></div><div id="shade"></div><div id="glow"></div><div id="particles"></div>
+<div id="progress"></div><div id="soundHint">A little story, with sound</div>
+<div id="app">
+<section class="scene active" id="s0"><div class="inner">
+<div class="kicker">A little something, just for you</div>
+<h1>Dear <span class="gold">Himanshi.</span></h1>
+<div class="rule"></div><p class="lead">Some people make ordinary moments feel a little more special.<br>This little story is for one of them.</p>
+<button id="start">Begin the story</button>
+</div></section>
+<section class="scene" id="s1"><div class="inner">
+<div class="kicker">Chapter I · A little world</div><h2>Some moments<br>deserve to <span class="gold">stay.</span></h2>
+<p class="lead">Not every beautiful thing needs a reason. Sometimes a smile, a random moment, or a little memory is enough to make a day brighter.</p>
+<div class="rule"></div><div class="eyebrow">And this is a collection of those little moments</div>
+</div></section>
+<section class="scene" id="s2"><div class="inner">
+<div class="kicker">Chapter II · Through the little moments</div>
+<div id="photoFrame"><img id="slidePhoto" alt="A photo in this little story"></div>
+<h2 style="font-size:clamp(32px,5vw,55px);margin:0">A few frames. <span class="gold">A thousand feelings.</span></h2>
+<div class="eyebrow" id="photoCounter">01 / 10</div>
+</div></section>
+<section class="scene" id="s3"><div class="inner">
+<div class="kicker">Chapter III · Moving memories</div><h2>Little moments,<br><span class="gold">in motion.</span></h2>
+<div id="videoStage"><video id="memoryVideo" playsinline muted></video></div>
+<div id="videoCounter">A MOMENT IN MOTION</div>
+</div></section>
+<section class="scene" id="s4"><div class="inner">
+<div class="kicker">Chapter IV · A voice note</div><h2>And now,<br><span class="gold">just listen.</span></h2>
+<p class="lead">A small message, saved with care. Some words feel better when they are heard.</p>
+<div id="voiceWave"></div><div id="voiceStatus">A voice message for you</div>
+</div></section>
+<section class="scene" id="s5"><div class="inner">
+<div class="kicker">Chapter V · A new beginning</div><h2>May the next chapter<br>be <span class="gold">beautiful.</span></h2>
+<p class="lead">More laughter, more little wins, more reasons to smile.<br>Wishing you a year that feels warm, kind and unforgettable.</p>
+<div class="rule"></div><div class="eyebrow">With a little sparkle · 2027</div>
+</div></section>
+<section class="scene" id="s6"><div class="inner" id="finale">
+<div class="kicker">A new chapter begins</div><h1 style="font-size:clamp(65px,14vw,160px)">Happy<br><span class="gold">2027.</span></h1>
+<p class="lead">May your days shine a little brighter<br>and your heart find a thousand reasons to smile.</p>
+<div class="rule"></div><div class="eyebrow">Made with care · For Himanshi</div>
+</div></section>
+</div>
+<div id="fire"></div><div id="fireworks"></div>
+<div id="nav"><button id="prev" style="display:none">← Back</button><button id="next">Continue →</button></div>
+<div id="tapStart"><div class="tapbox"><div class="kicker">Before the story begins</div><h2>Put on your <span class="gold">earphones.</span></h2><p>This little surprise has a voice message in the background. Tap once to begin the experience with sound.</p><button id="enter">Open my surprise</button></div></div>
+<audio id="voice" preload="auto" src="assets/himii-voice-message.m4a"></audio>
+<script>
+const photos = ['photo-01.png','photo-02.png','photo-03.png','photo-04.png','photo-05.jpg','photo-06.jpg','photo-07.png','photo-08.png','photo-09.png','photo-10.png'];
+const videos = ['memory-video-01.mp4','memory-video-02.mp4','memory-video-03.mp4','memory-video-04.mp4','memory-video-05.mp4','memory-video-06.mp4','memory-video-07.mp4','memory-video-08.mp4','memory-video-09.mp4','memory-video-10.mp4','memory-video-11.mp4'];
+const A='assets/';
+let scene=0, photoIndex=0, videoIndex=0, slideTimer=null, started=false;
+const scenes=[...document.querySelectorAll('.scene')], voice=document.getElementById('voice');
+const slide=document.getElementById('slidePhoto'), photoCounter=document.getElementById('photoCounter');
+const vid=document.getElementById('memoryVideo');
+const wave=document.getElementById('voiceWave');
+for(let i=0;i<36;i++){let e=document.createElement('i');e.style.setProperty('--t',(12+Math.random()*22)+'s');e.style.left=(Math.random()*100)+'%';e.style.animationDelay=(-Math.random()*30)+'s';e.className='spark';document.getElementById('particles').appendChild(e)}
+for(let i=0;i<25;i++){let e=document.createElement('i');e.style.animationDelay=(Math.random()*.8)+'s';wave.appendChild(e)}
+const wall=document.getElementById('wallpaper');
+photos.forEach((p,i)=>{let d=document.createElement('div');d.className='wall'+(i===0?' on':'');d.style.backgroundImage=`url("${A+p}")`;wall.appendChild(d)});
+let wallIndex=0;setInterval(()=>{let ws=[...document.querySelectorAll('.wall')];ws[wallIndex].classList.remove('on');wallIndex=(wallIndex+1)%ws.length;ws[wallIndex].classList.add('on')},6500);
+function show(n){scene=Math.max(0,Math.min(scenes.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===scene));document.getElementById('progress').style.width=((scene+1)/scenes.length*100)+'%';document.getElementById('prev').style.display=scene===0?'none':'inline-block';document.getElementById('next').style.display=scene===scenes.length-1?'none':'inline-block';
+if(scene===2)startPhotos(); else stopPhotos(); if(scene===3)startVideos(); else {vid.pause();} if(scene===4){voice.play().then(()=>wave.classList.add('playing')).catch(()=>{});} if(scene===6)fireworks();}
+function startPhotos(){if(!slide.src)slide.src=A+photos[0];if(slideTimer)return;slideTimer=setInterval(()=>{slide.style.opacity=0;setTimeout(()=>{photoIndex=(photoIndex+1)%photos.length;slide.src=A+photos[photoIndex];slide.style.opacity=1;photoCounter.textContent=String(photoIndex+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0')},850)},3200)}
+function stopPhotos(){clearInterval(slideTimer);slideTimer=null}
+function startVideos(){if(!vid.dataset.loaded){vid.src=A+videos[videoIndex];vid.dataset.loaded='1';}vid.play().catch(()=>{});}
+vid.addEventListener('ended',()=>{videoIndex=(videoIndex+1)%videos.length;vid.src=A+videos[videoIndex];vid.play().catch(()=>{});document.getElementById('videoCounter').textContent='MOMENT '+String(videoIndex+1).padStart(2,'0')+' / '+videos.length});
+document.getElementById('start').onclick=()=>show(1);
+document.getElementById('next').onclick=()=>{if(scene===5){document.getElementById('fire').classList.remove('burst');void document.getElementById('fire').offsetWidth;document.getElementById('fire').classList.add('burst')}show(scene+1)};
+document.getElementById('prev').onclick=()=>show(scene-1);
+function fireworks(){const box=document.getElementById('fireworks');box.innerHTML='';for(let i=0;i<22;i++){let r=document.createElement('i');r.className='rocket';r.style.left=(8+Math.random()*84)+'%';r.style.top=(12+Math.random()*65)+'%';r.style.animationDelay=(Math.random()*.9)+'s';box.appendChild(r)}}
+function begin(){if(started)return;started=true;document.getElementById('tapStart').classList.add('hidden');voice.volume=.85;voice.play().then(()=>wave.classList.add('playing')).catch(()=>{});show(0)}
+document.getElementById('enter').onclick=begin;
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(scene+1);if(e.key==='ArrowLeft')show(scene-1)});
+</script>
+</body></html>
